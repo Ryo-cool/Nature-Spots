@@ -8,9 +8,9 @@ gem 'rails', '~> 7.2.3', '>= 7.2.3.1'
 # Use mysql as the database for Active Record (production only)
 gem 'mysql2', '>= 0.4.4', group: :production
 # Use SQLite3 for development and testing (no MySQL server required)
-gem 'sqlite3', '~> 1.7', group: [:development, :test]
+gem 'sqlite3', '~> 2.10', '>= 2.10.2', group: [:development, :test]
 # Use Puma as the app server
-gem 'puma', '~> 6.0'
+gem 'puma', '~> 7.2', '>= 7.2.4'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 # gem 'jbuilder', '~> 2.7'
 # Use Redis adapter to run Action Cable in production
@@ -35,7 +35,7 @@ group :development, :test do
   gem 'byebug'
   gem 'pry-byebug'
   # セキュリティ監査ツール
-  gem 'brakeman', '~> 5.4'
+  gem 'brakeman', '~> 8.0'
   gem 'bundler-audit', '~> 0.9'
   # テストカバレッジ測定
   gem 'simplecov', '~> 0.22', require: false
