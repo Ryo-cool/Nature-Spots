@@ -73,7 +73,7 @@ backend-test-local: ## バックエンドのテストをローカルで実行
 
 frontend-test: ## フロントエンドのテストを実行
 	@echo "Running frontend tests..."
-	cd front && yarn test
+	cd front && yarn test:unit --run
 
 ci-test: ## CI環境でのテストを実行
 	@echo "Running CI tests..."

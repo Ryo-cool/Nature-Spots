@@ -20,7 +20,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'yarn'
           cache-dependency-path: front/yarn.lock
 
@@ -41,9 +41,8 @@ jobs:
         env:
           NITRO_PRESET: node-server
 
-      - name: Run tests
-        run: yarn test
-        if: ${{ false }} # テストが設定されたら有効化
+      - name: Run unit tests
+        run: yarn test:unit --run
 
       - name: Check bundle size
         run: |
