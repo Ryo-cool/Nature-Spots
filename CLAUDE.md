@@ -12,7 +12,7 @@
 |---|---|---|
 | Frontend | Nuxt 3.21.11 (`ssr: false`), Vue 3.5.x, Node 22, TypeScript 5.9.3 (`strict: true`), Vuetify 3.13.8, Pinia 3.0.4, Vue I18n 11.4.24 | `front/package.json`, `front/nuxt.config.ts` |
 | Frontend ツール | oxlint, oxfmt, Prettier, vue-tsc, tsgo, Vitest | `front/package.json` |
-| Backend | Ruby `3.3.14` (`>= 3.2.0, < 4.0`), Rails `7.2.4`, ActiveHash, CarrierWave, Rack::Attack, JWT (`2.10.3`) | `back/Gemfile`, `back/.ruby-version` |
+| Backend | Ruby `3.3.14` (`>= 3.2.0, < 4.0`), Rails `8.1.4.1`, ActiveHash, CarrierWave, Rack::Attack, JWT (`2.10.3`) | `back/Gemfile`, `back/.ruby-version` |
 | Database | dev/test: `sqlite3` / production: `mysql2`（Docker 開発環境は `mysql:8.0`） | `back/Gemfile`, `back/config/database.yml`, `docker-compose.yml` |
 | External API | Google Maps JavaScript API, Geocoding API | `front/nuxt.config.ts` |
 
