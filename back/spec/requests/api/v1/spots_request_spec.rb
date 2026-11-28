@@ -13,11 +13,36 @@ RSpec.describe "Api::V1::Spots", type: :request do
     it "スポット一覧を取得できること" do
       get "/api/v1/spots"
       expect(response).to have_http_status(:ok)
-      
+
       json = JSON.parse(response.body)
       expect(json['spots'].size).to eq(3)
       expect(json['prefectures']).to be_present
       expect(json['locations']).to be_present
+      expect(json['pagination']).to include(
+        'current_page' => 1,
+        'per_page' => 20,
+        'total_count' => 3,
+        'total_pages' => 1
+      )
+      expect(json['spots'].first.keys).to include(
+        'id', 'name', 'introduction', 'photo', 'address',
+        'longitude', 'latitude', 'prefecture', 'prefecture_id',
+        'location', 'location_id', 'seasons', 'created_at', 'updated_at'
+      )
+    end
+
+    it "page/per_page でページネーションできること" do
+      get "/api/v1/spots", params: { page: 2, per_page: 2 }
+      expect(response).to have_http_status(:ok)
+
+      json = JSON.parse(response.body)
+      expect(json['spots'].size).to eq(1)
+      expect(json['pagination']).to include(
+        'current_page' => 2,
+        'per_page' => 2,
+        'total_count' => 3,
+        'total_pages' => 2
+      )
     end
   end
 
@@ -65,6 +90,7 @@ RSpec.describe "Api::V1::Spots", type: :request do
     it "存在しないスポットの場合404を返すこと" do
       get "/api/v1/spots/999999"
       expect(response).to have_http_status(:not_found)
+      expect(JSON.parse(response.body)).to include('error' => 'Spot not found')
     end
   end
 
@@ -76,6 +102,7 @@ RSpec.describe "Api::V1::Spots", type: :request do
         introduction: "新しいスポットの説明",
         prefecture_id: 13,
         location_id: 1,
+        season_ids: [1, 3],
         photo: fixture_file_upload(Rails.root.join('spec/fixtures/test_image.jpg'), 'image/jpeg')
       }
     end
@@ -85,16 +112,142 @@ RSpec.describe "Api::V1::Spots", type: :request do
         expect {
           post "/api/v1/spots", params: valid_params, headers: headers
         }.to change(Spot, :count).by(1)
-        
+
         expect(response).to have_http_status(:created)
+        json = JSON.parse(response.body)
+        expect(json['spot']['seasons'].map { |s| s['id'] }).to match_array([1, 3])
+      end
+
+      it "無効な season_ids の場合422を返すこと (SPOT-R04)" do
+        expect {
+          post "/api/v1/spots", params: valid_params.merge(season_ids: [99]), headers: headers
+        }.not_to change(Spot, :count)
+
+        expect(response).to have_http_status(:unprocessable_entity)
+        json = JSON.parse(response.body)
+        expect(json['errors']).to be_present
+      end
+
+      it "必須項目不足の場合422を返すこと (SPOT-R01)" do
+        expect {
+          post "/api/v1/spots", params: valid_params.merge(name: "あ"), headers: headers
+        }.not_to change(Spot, :count)
+
+        expect(response).to have_http_status(:unprocessable_entity)
+        json = JSON.parse(response.body)
+        expect(json['errors']).to be_present
       end
     end
 
     context "未認証ユーザーの場合" do
-      it "401を返すこと" do
+      it "401を返すこと (SPOT-R06)" do
         post "/api/v1/spots", params: valid_params
         expect(response).to have_http_status(:unauthorized)
       end
+    end
+  end
+
+  describe "PATCH /api/v1/spots/:id" do
+    let(:other_user) { create(:user) }
+    let(:other_headers) { auth_headers(other_user) }
+
+    context "所有者の場合" do
+      it "スポットを更新できること (SPOT-R06)" do
+        patch "/api/v1/spots/#{spot.id}",
+              params: { name: "更新後スポット", season_ids: [2, 4] },
+              headers: headers
+
+        expect(response).to have_http_status(:ok)
+        json = JSON.parse(response.body)
+        expect(json['spot']['name']).to eq("更新後スポット")
+        expect(json['spot']['seasons'].map { |s| s['id'] }).to match_array([2, 4])
+      end
+
+      it "無効な season_ids の場合422を返すこと (SPOT-R04)" do
+        patch "/api/v1/spots/#{spot.id}",
+              params: { season_ids: [999] },
+              headers: headers
+
+        expect(response).to have_http_status(:unprocessable_entity)
+        expect(JSON.parse(response.body)['errors']).to be_present
+      end
+    end
+
+    context "所有者以外の認証済みユーザーの場合" do
+      it "403を返すこと (SPOT-R06)" do
+        patch "/api/v1/spots/#{spot.id}",
+              params: { name: "不正更新スポット" },
+              headers: other_headers
+
+        expect(response).to have_http_status(:forbidden)
+        expect(JSON.parse(response.body)).to include('status' => 'forbidden')
+        expect(spot.reload.name).not_to eq("不正更新スポット")
+      end
+    end
+
+    context "未認証ユーザーの場合" do
+      it "401を返すこと (SPOT-R06)" do
+        patch "/api/v1/spots/#{spot.id}", params: { name: "未認証更新" }
+        expect(response).to have_http_status(:unauthorized)
+      end
+    end
+  end
+
+  describe "DELETE /api/v1/spots/:id" do
+    let!(:target_spot) { create(:spot, :with_season, season_id: 1, user: user) }
+    let(:other_user) { create(:user) }
+    let(:other_headers) { auth_headers(other_user) }
+
+    context "所有者の場合" do
+      it "スポットと関連する spot_seasons を削除できること (SPOT-R06)" do
+        expect {
+          delete "/api/v1/spots/#{target_spot.id}", headers: headers
+        }.to change(Spot, :count).by(-1).and change(SpotSeason, :count).by(-1)
+
+        expect(response).to have_http_status(:no_content)
+      end
+    end
+
+    context "所有者以外の認証済みユーザーの場合" do
+      it "403を返し削除されないこと (SPOT-R06)" do
+        expect {
+          delete "/api/v1/spots/#{target_spot.id}", headers: other_headers
+        }.not_to change(Spot, :count)
+
+        expect(response).to have_http_status(:forbidden)
+      end
+    end
+
+    context "未認証ユーザーの場合" do
+      it "401を返し削除されないこと (SPOT-R06)" do
+        expect {
+          delete "/api/v1/spots/#{target_spot.id}"
+        }.not_to change(Spot, :count)
+
+        expect(response).to have_http_status(:unauthorized)
+      end
+    end
+  end
+
+  describe "GET /api/v1/spots/ranking" do
+    let!(:popular_spot) { create(:spot, user: user) }
+
+    before do
+      Rails.cache.clear
+      create_list(:review, 2, spot: popular_spot, user: user, rating: 5)
+    end
+
+    it "レビュー数順ランキングの契約形式で返すこと (SPOT-R08)" do
+      get "/api/v1/spots/ranking"
+      expect(response).to have_http_status(:ok)
+
+      json = JSON.parse(response.body)
+      expect(json['spots']).to be_an(Array)
+      expect(json['spots'].first).to include(
+        'id' => popular_spot.id,
+        'review_count' => 2,
+        'average_rating' => 5.0
+      )
     end
   end
 
@@ -127,6 +280,7 @@ RSpec.describe "Api::V1::Spots", type: :request do
     it "無効な季節が指定された場合は422を返すこと" do
       get "/api/v1/spots/seasonal", params: { season: 'invalid' }
       expect(response).to have_http_status(:unprocessable_entity)
+      expect(JSON.parse(response.body)['errors']).to be_present
     end
   end
 end

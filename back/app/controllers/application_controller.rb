@@ -7,6 +7,7 @@ class ApplicationController < ActionController::API
   # StandardErrorは最も一般的なので最初に（最低優先度）
   rescue_from StandardError, with: :internal_server_error
   # より具体的なエラーを後に（優先度高）
+  rescue_from Authorization::NotAuthorizedError, with: :user_not_authorized
   rescue_from ActiveRecord::RecordNotFound, with: :record_not_found
   rescue_from ActionController::ParameterMissing, with: :parameter_missing
   rescue_from ActiveRecord::RecordInvalid, with: :record_invalid
