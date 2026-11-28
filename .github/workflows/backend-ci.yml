@@ -53,6 +53,8 @@ jobs:
             host: 127.0.0.1
             port: 3306
             database: nature_spots_test
+            # db/schema.rb is dumped from SQLite (integer FKs); run migrations directly on MySQL 8.0
+            schema_dump: false
           EOF
 
       - name: Setup test database
