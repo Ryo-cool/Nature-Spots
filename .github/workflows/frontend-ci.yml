@@ -41,9 +41,8 @@ jobs:
         env:
           NITRO_PRESET: node-server
 
-      - name: Run tests
-        run: yarn test
-        if: ${{ false }} # テストが設定されたら有効化
+      - name: Run unit tests
+        run: yarn test:unit --run
 
       - name: Check bundle size
         run: |

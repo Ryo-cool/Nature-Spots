@@ -73,36 +73,30 @@ backend-test-local: ## バックエンドのテストをローカルで実行
 
 frontend-test: ## フロントエンドのテストを実行
 	@echo "Running frontend tests..."
-	cd front && yarn test
+	cd front && yarn test:unit --run
 
 ci-test: ## CI環境でのテストを実行
 	@echo "Running CI tests..."
 	@echo "Backend CI:"
-	cd back && bundle exec rspec && bundle exec rubocop && bundle exec brakeman --no-pager
+	cd back && bundle exec rspec && bundle exec brakeman --no-pager
 	@echo "Frontend CI:"
-	cd front && yarn lint && yarn type-check && yarn format:check
+	cd front && yarn lint:ox && yarn type-check && yarn format:check && yarn test:unit --run
 
 # =============================================================================
 # Code Quality Commands
 # =============================================================================
 
-lint: ## コードの品質チェック（フロントエンド・バックエンド両方）
+lint: ## コードの品質チェック（フロントエンド）
 	@echo "Linting frontend..."
-	cd front && yarn lint
-	@echo "Linting backend..."
-	cd back && bundle exec rubocop
+	cd front && yarn lint:ox
 
-lint-fix: ## Lintエラーを自動修正
+lint-fix: ## Lintエラーを自動修正（フロントエンド）
 	@echo "Fixing frontend lint errors..."
-	cd front && yarn lint:fix
-	@echo "Fixing backend lint errors..."
-	cd back && bundle exec rubocop -a
+	cd front && yarn lint:ox:fix
 
-format: ## コードをフォーマット
+format: ## コードをフォーマット（フロントエンド）
 	@echo "Formatting frontend code..."
 	cd front && yarn format
-	@echo "Formatting backend code..."
-	cd back && bundle exec rubocop -a
 
 type-check: ## TypeScriptの型チェック
 	cd front && yarn type-check

@@ -30,16 +30,16 @@ export interface SpotFormProps extends BaseProps {
 
 // スポット画像ギャラリー用のprops
 export interface SpotGalleryProps extends BaseProps {
-  images: SpotResponse["images"];
+  photo: SpotResponse["photo"];
   editable?: boolean;
   onImageUpload?: (files: File[]) => void;
   onImageDelete?: (imageId: number) => void;
 }
 
-// スポットコメント用のprops
+// スポットレビュー用のprops
 export interface SpotCommentProps extends BaseProps {
-  comment: SpotDetailResponse["comments"][0];
-  onDelete?: (commentId: number) => void;
+  review: SpotDetailResponse["reviews"][number];
+  onDelete?: (reviewId: number) => void;
 }
 
 // スポット検索フォーム用のprops
