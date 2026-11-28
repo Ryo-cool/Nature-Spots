@@ -13,13 +13,13 @@
 
 | レイヤー | 技術 | バージョン |
 |---------|------|-----------|
-| Frontend | Nuxt.js + Vue.js + TypeScript | Nuxt 3.10.3, Vue 3.x |
-| UI | Vuetify + Sass | Vuetify 3.7.16 |
-| State | Pinia | 3.0.1 |
-| i18n | Vue I18n | 11.1.2 |
-| Backend | Rails + Ruby | Rails 7.1.5, Ruby 3.2.3 |
-| Database | MySQL | 5.7 |
-| Auth | JWT | jwt 2.2 |
+| Frontend | Nuxt.js + Vue.js + TypeScript | Nuxt 3.21.11, Vue 3.5.x, Node 22 |
+| UI | Vuetify + Sass | Vuetify 3.13.8 |
+| State | Pinia | 3.0.4 |
+| i18n | Vue I18n | 11.4.24 |
+| Backend | Rails + Ruby | Rails 7.2.4, Ruby 3.3.14 |
+| Database | MySQL | 8.0 |
+| Auth | JWT | jwt 2.10.3 |
 | Infrastructure | Docker + Docker Compose | - |
 | External API | Google Maps JavaScript API, Geocoding API | - |
 

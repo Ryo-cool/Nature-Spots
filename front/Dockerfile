@@ -1,10 +1,9 @@
-FROM node:20-alpine
+FROM node:22-alpine
 
 ENV HOME="/app" \
     LANG=C.UTF-8 \
-    TZ=Asia/Tokyo
-
-ENV HOST 0.0.0.0
+    TZ=Asia/Tokyo \
+    HOST="0.0.0.0"
 
 WORKDIR ${HOME}
 

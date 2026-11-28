@@ -111,7 +111,7 @@ export default {
     };
   },
   mounted() {
-    this.$axios.get("/api/v1/spots").then((res) => {
+    (this.$axios.get("/api/v1/spots").then((res) => {
       if (res.data) {
         this.spots = res.data.spots;
         this.prefecture = res.data.prefecture;
@@ -120,7 +120,7 @@ export default {
     }),
       this.$gmapApiPromiseLazy().then(() => {
         this.geocoder = new google.maps.Geocoder();
-      });
+      }));
   },
   methods: {
     // 入力されたスポット名を住所変換
