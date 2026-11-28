@@ -101,8 +101,8 @@ format: ## コードをフォーマット（フロントエンド）
 type-check: ## TypeScriptの型チェック
 	cd front && yarn type-check
 
-check: ## すべての品質チェックを実行
-	@echo "Running all quality checks..."
+check: ## フロントエンドの品質チェック（lint・型・フォーマット）
+	@echo "Running frontend quality checks..."
 	$(MAKE) lint
 	$(MAKE) type-check
 	cd front && yarn format:check

@@ -43,6 +43,11 @@
 - `prefecture_resource`: `ActiveHashResource | null` (`{ id, type: "prefecture", attributes: { name } }`)
 - `location_resource`: `ActiveHashResource | null` (`{ id, type: "location", attributes: { name } }`)
 
+### `SpotRankingResource` (`SpotSerializer#with_ranking_data`)
+`SpotResource` に以下を追加:
+- `review_count`: `number`
+- `average_rating`: `number`（レビュー0件時は `0`、それ以外は小数第1位丸め）
+
 ---
 
 ## 2. エンドポイント一覧

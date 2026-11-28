@@ -35,8 +35,9 @@ export interface SpotUserSummary {
 
 export interface SpotReviewLikeResource {
   id: number;
-  review_id: number;
   user_id: number;
+  created_at: string;
+  updated_at: string;
 }
 
 export interface SpotReviewResource {
