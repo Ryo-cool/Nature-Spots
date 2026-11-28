@@ -44,7 +44,7 @@ class Spot < ApplicationRecord
 
   def average_rating
     return 0 if reviews_count == 0
-    reviews.average(:rating)&.round(1) || 0
+    reviews.average(:rating)&.to_f&.round(1) || 0
   end
 
   # ActiveHash::Associations は has_many :through 経由の ActiveHash アクセスを
