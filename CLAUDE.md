@@ -10,10 +10,10 @@
 
 | レイヤー | 技術 | 根拠 |
 |---|---|---|
-| Frontend | Nuxt 3.10.3 (`ssr: false`), Vue 3, TypeScript 5.7.3 (`strict: true`), Vuetify 3.7.16, Pinia 3.0.1, Vue I18n 11.1.2 | `front/package.json`, `front/nuxt.config.ts` |
+| Frontend | Nuxt 3.21.11 (`ssr: false`), Vue 3.5.x, Node 22, TypeScript 5.9.3 (`strict: true`), Vuetify 3.13.8, Pinia 3.0.4, Vue I18n 11.4.24 | `front/package.json`, `front/nuxt.config.ts` |
 | Frontend ツール | oxlint, oxfmt, Prettier, vue-tsc, tsgo, Vitest | `front/package.json` |
-| Backend | Ruby `>= 3.2.0, < 4.0` (3.2.3), Rails `~> 7.2.3`, ActiveHash, CarrierWave, Rack::Attack, JWT | `back/Gemfile` |
-| Database | dev/test: `sqlite3` / production: `mysql2`（Docker 開発環境は `mysql:5.7`） | `back/Gemfile`, `back/config/database.yml`, `docker-compose.yml` |
+| Backend | Ruby `3.3.14` (`>= 3.2.0, < 4.0`), Rails `7.2.4`, ActiveHash, CarrierWave, Rack::Attack, JWT (`2.10.3`) | `back/Gemfile`, `back/.ruby-version` |
+| Database | dev/test: `sqlite3` / production: `mysql2`（Docker 開発環境は `mysql:8.0`） | `back/Gemfile`, `back/config/database.yml`, `docker-compose.yml` |
 | External API | Google Maps JavaScript API, Geocoding API | `front/nuxt.config.ts` |
 
 ## 知識・仕様の索引（Progressive Disclosure）

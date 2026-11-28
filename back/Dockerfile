@@ -1,6 +1,6 @@
-FROM ruby:3.2.3-alpine
+FROM ruby:3.3.14-alpine
 
-ENV RUNTIME_PACKAGES="linux-headers libxml2-dev libxslt-dev zlib-dev build-base pkgconfig git nodejs tzdata mysql-dev mysql-client sqlite-libs sqlite-dev yarn bash" \
+ENV RUNTIME_PACKAGES="linux-headers libxml2-dev libxslt-dev zlib-dev yaml-dev build-base pkgconfig git nodejs tzdata mysql-dev mysql-client sqlite-libs sqlite-dev yarn bash" \
     DEV_PACKAGES="curl-dev" \
     HOME="/app" \
     LANG=C.UTF-8 \

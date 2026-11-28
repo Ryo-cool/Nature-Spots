@@ -1,21 +1,33 @@
-FROM node:12.5.0-alpine
+FROM node:22-alpine AS builder
 
 ENV HOME="/app" \
     LANG=C.UTF-8 \
-    TZ=Asia/Tokyo
-
-ENV HOST 0.0.0.0
+    TZ=Asia/Tokyo \
+    NITRO_PRESET=node-server
 
 WORKDIR ${HOME}
-COPY package.json .
+
+COPY package.json yarn.lock ./
+RUN yarn install --frozen-lockfile
+
 COPY . .
+RUN yarn build
 
-RUN apk update && \
-    apk upgrade && \
-    npm install -g n && \
-    yarn install &&\
-    rm -rf /var/cache/apk/*
+FROM node:22-alpine
 
-RUN yarn run build
+ENV HOME="/app" \
+    LANG=C.UTF-8 \
+    TZ=Asia/Tokyo \
+    HOST="0.0.0.0" \
+    PORT="3000" \
+    NODE_ENV="production"
+
+WORKDIR ${HOME}
+
+COPY --from=builder --chown=node:node ${HOME}/.output ${HOME}/.output
+
+USER node
+
 EXPOSE 3000
-CMD ["yarn", "start"]
+
+CMD ["node", ".output/server/index.mjs"]

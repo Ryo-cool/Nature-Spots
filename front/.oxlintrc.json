@@ -23,9 +23,6 @@
     // TypeScript固有のルール
     "typescript/no-explicit-any": "off",  // .eslintrc.jsと同じ設定
 
-    // Vue固有のルール
-    "vue/multi-word-component-names": "off",  // .eslintrc.jsと同じ設定
-
     // コンソールログの許可（開発環境）
     "no-console": "off",
     "no-debugger": "off"
