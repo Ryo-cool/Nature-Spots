@@ -115,6 +115,11 @@ declare global {
 }
 
 declare module "nuxt/app" {
+  interface NuxtLayouts {
+    loggedIn: Record<string, unknown>;
+    beforeLogin: Record<string, unknown>;
+  }
+
   interface NuxtApp {
     $api?: ApiClient;
     $imageOptimization?: ImageOptimizationService;
