@@ -10,7 +10,7 @@ interface AuthPayload {
 
 export const useAuth = () => {
   const authStore = useAuthStore();
-  const keys = { exp: "exp" } as const;
+  const keys = { exp: "exp", token: "token" } as const;
 
   // LocalStorageはクライアントサイドでのみ利用可能
   const storage: Storage | null = import.meta.client ? localStorage : null;
@@ -20,6 +20,17 @@ export const useAuth = () => {
     if (storage) {
       storage.setItem(keys.exp, JSON.stringify(exp * 1000));
     }
+  };
+
+  const setTokenStorage = (token: string): void => {
+    if (storage) {
+      storage.setItem(keys.token, token);
+    }
+  };
+
+  const getTokenStorage = (): string | null => {
+    if (!storage) return null;
+    return storage.getItem(keys.token);
   };
 
   // storageを削除
@@ -67,6 +78,7 @@ export const useAuth = () => {
   // ログイン業務
   const login = async ({ exp, token, user }: AuthPayload): Promise<void> => {
     setStorage(exp);
+    setTokenStorage(token);
     authStore.setToken(token);
     authStore.setUser(user);
     authStore.setAuth(true);
@@ -80,10 +92,17 @@ export const useAuth = () => {
 
   // 初期化処理
   const initialize = async (): Promise<void> => {
-    if (isAuthenticated() && !authStore.user) {
-      await authStore.fetchUser();
-    } else if (!isAuthenticated()) {
+    if (isAuthenticated()) {
+      const storedToken = getTokenStorage();
+      if (storedToken && !authStore.token) {
+        authStore.setToken(storedToken);
+      }
+      if (!authStore.user) {
+        await authStore.fetchUser();
+      }
+    } else {
       removeStorage();
+      authStore.setToken(null);
       authStore.setAuth(false);
       authStore.setUser(null);
     }

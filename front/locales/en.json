@@ -33,6 +33,65 @@
       "winter": "Winter",
       "empty": "No recommended spots for this season yet",
       "error": "Failed to load seasonal spots"
+    },
+    "list": {
+      "title": "Spots in {name}",
+      "empty": "No spots yet",
+      "error": "Failed to load spots"
+    },
+    "form": {
+      "title": "Post a spot",
+      "name": "Spot name (required)",
+      "introduction": "Description",
+      "photo": "Photo (required)",
+      "prefecture": "Prefecture (required)",
+      "address": "Address (required)",
+      "location": "Genre (required)",
+      "submit": "Post spot",
+      "geocode_error": "Please enter a valid spot name",
+      "success": "Spot posted",
+      "error": "Failed to post the spot"
     }
+  },
+  "review": {
+    "form": {
+      "title": "Post a review",
+      "rating": "Overall rating",
+      "review": "Review",
+      "review_title": "Title",
+      "review_title_placeholder": "Summarize your impressions",
+      "text": "Details",
+      "photo": "Photo",
+      "wentday": "Visit month",
+      "submit": "Post",
+      "success": "Review posted",
+      "error": "Failed to post the review"
+    }
+  },
+  "favorite": {
+    "title": "Favorite spots",
+    "empty": "No favorite spots yet",
+    "error": "Failed to load favorites"
+  },
+  "account": {
+    "greeting": "{name}",
+    "edit_profile": "Edit profile",
+    "my_reviews": "My reviews ({count})",
+    "liked_reviews": "Liked reviews ({count})",
+    "favorite_spots": "Favorite spots ({count})",
+    "followings": "Following ({count})",
+    "followers": "Followers ({count})",
+    "posted_by": "Posted by {name}",
+    "error": "Failed to load account data",
+    "name": "Username",
+    "introduction": "Introduction",
+    "photo": "Photo (optional)",
+    "save": "Save",
+    "save_success": "Profile updated",
+    "save_error": "Failed to update profile",
+    "password_placeholder": "Password change is coming soon"
+  },
+  "common": {
+    "loading": "Loading"
   }
 }

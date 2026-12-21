@@ -71,6 +71,16 @@ interface ApiClient {
     body?: RequestBody,
     options?: ApiRequestOptions,
   ): Promise<ApiResponse<T>>;
+  put<T = any>(
+    url: string,
+    body?: RequestBody,
+    options?: ApiRequestOptions,
+  ): Promise<ApiResponse<T>>;
+  patch<T = any>(
+    url: string,
+    body?: RequestBody,
+    options?: ApiRequestOptions,
+  ): Promise<ApiResponse<T>>;
   delete<T = any>(
     url: string,
     options?: ApiRequestOptions,
@@ -116,8 +126,8 @@ declare global {
 
 declare module "nuxt/app" {
   interface NuxtLayouts {
-    loggedIn: Record<string, unknown>;
-    beforeLogin: Record<string, unknown>;
+    "logged-in": Record<string, unknown>;
+    "before-login": Record<string, unknown>;
   }
 
   interface NuxtApp {

@@ -65,6 +65,10 @@ export const useAuthStore = defineStore("auth", {
         this.setToken(null);
         this.setUser(null);
         this.setAuth(false);
+        if (import.meta.client) {
+          localStorage.removeItem("token");
+          localStorage.removeItem("exp");
+        }
       } catch (error) {
         throw error;
       }

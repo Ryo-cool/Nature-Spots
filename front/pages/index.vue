@@ -47,7 +47,7 @@ const { loggedIn } = useAuth();
 
 onMounted(() => {
   if (loggedIn.value) {
-    setPageLayout("loggedIn");
+    setPageLayout("logged-in");
   }
 });
 

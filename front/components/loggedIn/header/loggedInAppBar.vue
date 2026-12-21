@@ -8,7 +8,7 @@
     <v-spacer />
     <nuxt-link
       to="/favorites"
-      class="text-decoration-none mr-4 hidden-ipad-and-down"
+      class="text-decoration-none mr-4 hidden-md-and-down"
     >
       <v-btn variant="outlined" class="font-weight-bold px-2">
         <v-icon color="pink">mdi-heart</v-icon>
@@ -17,7 +17,7 @@
     </nuxt-link>
     <nuxt-link
       to="/favorites"
-      class="text-decoration-none mr-4 hidden-ipad-and-up"
+      class="text-decoration-none mr-4 hidden-md-and-up"
     >
       <v-btn variant="outlined" class="font-weight-bold px-2">
         <v-icon color="pink">mdi-heart</v-icon>
@@ -25,7 +25,7 @@
     </nuxt-link>
     <nuxt-link
       to="/newspots"
-      class="text-decoration-none mr-4 hidden-ipad-and-down"
+      class="text-decoration-none mr-4 hidden-md-and-down"
     >
       <v-btn variant="outlined" class="font-weight-bold px-2">
         <v-icon>mdi-map-marker-plus-outline</v-icon>
@@ -34,7 +34,7 @@
     </nuxt-link>
     <nuxt-link
       to="/newspots"
-      class="text-decoration-none mr-4 hidden-ipad-and-up"
+      class="text-decoration-none mr-4 hidden-md-and-up"
     >
       <v-btn variant="outlined" class="font-weight-bold px-2">
         <v-icon>mdi-map-marker-plus-outline</v-icon>

@@ -6,10 +6,10 @@
     :elevation="toolbarStyle.elevation"
   >
     <app-logo />
-    <app-title class="hidden-mobile-and-down" />
+    <app-title class="hidden-sm-and-down" />
     <v-spacer />
 
-    <div class="ml-2 hidden-ipad-and-down d-flex">
+    <div class="ml-2 d-none d-md-flex">
       <v-btn
         v-for="(menu, i) in menus"
         :key="`menu-btn-${i}`"
@@ -19,14 +19,14 @@
         {{ $t(`menus.${menu.title}`) }}
       </v-btn>
     </div>
-    <guest-login class="hidden-ipad-and-down" />
-    <signup-link class="hidden-ipad-and-down" />
-    <login-link class="hidden-ipad-and-down" />
+    <guest-login class="hidden-md-and-down" />
+    <signup-link class="hidden-md-and-down" />
+    <login-link class="hidden-md-and-down" />
     <v-menu location="bottom">
       <template #activator="{ props: menuProps }">
-        <v-app-bar-nav-icon class="hidden-ipad-and-up" v-bind="menuProps" />
+        <v-app-bar-nav-icon class="hidden-md-and-up" v-bind="menuProps" />
       </template>
-      <v-list density="compact" class="hidden-ipad-and-up">
+      <v-list density="compact" class="hidden-md-and-up">
         <v-list-item to="/signup">会員登録</v-list-item>
         <v-list-item to="/login">ログイン</v-list-item>
       </v-list>

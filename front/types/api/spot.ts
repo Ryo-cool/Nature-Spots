@@ -18,6 +18,24 @@ export interface ActiveHashItem {
   name: string;
 }
 
+export interface ActiveHashJson {
+  attributes: {
+    id: number;
+    name: string;
+  };
+}
+
+export interface PrefectureShowResponse {
+  prefecture: ActiveHashJson;
+  spot: SpotResponse[];
+}
+
+export interface LocationShowResponse {
+  location: ActiveHashJson;
+  spot: SpotResponse[];
+  prefecture: ActiveHashJson[];
+}
+
 export interface SpotSeasonResource {
   id: number;
   key: "spring" | "summer" | "autumn" | "winter";

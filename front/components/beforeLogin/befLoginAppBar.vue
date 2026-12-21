@@ -4,7 +4,7 @@
       <app-logo />
     </nuxt-link>
 
-    <app-title class="hidden-mobile-and-down" />
+    <app-title class="hidden-sm-and-down" />
 
     <v-spacer />
     <signup-link />

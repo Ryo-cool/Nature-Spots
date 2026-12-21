@@ -6,7 +6,7 @@
           <v-col cols="2" sm="1" class="pt-3 pl-1">
             <nuxt-link :to="`/user/${review.user.id}`">
               <v-avatar color="black" size="42">
-                <v-img :src="review.user.image.url" />
+                <v-img :src="review.user.image?.url || '/default-avatar.png'" />
               </v-avatar>
             </nuxt-link>
           </v-col>
@@ -25,7 +25,11 @@
             </v-btn>
           </v-col>
         </v-row>
-        <v-img :src="review.image.url" :aspect-ratio="16 / 9" />
+        <v-img
+          v-if="review.image?.url"
+          :src="review.image.url"
+          :aspect-ratio="16 / 9"
+        />
         <v-row class="mt-3">
           <v-rating
             v-model="review.rating"
@@ -43,7 +47,9 @@
         <div class="my-2">
           {{ review.text }}
         </div>
-        <div class="grey--text subtitle-1">訪問時期:{{ review.wentday }}月</div>
+        <div class="grey--text subtitle-1">
+          訪問時期:{{ formatWentday(review.wentday) }}
+        </div>
         <!-- ライクボタン -->
         <v-row>
           <v-col cols="1">
@@ -79,16 +85,16 @@ interface Review {
   title: string;
   text: string;
   rating: number;
-  wentday: number;
+  wentday: string | number;
   created_at: string;
   image: {
-    url: string;
+    url: string | null;
   };
   user: {
     id: number;
     name: string;
     image: {
-      url: string;
+      url: string | null;
     };
   };
   likes: Like[];
@@ -102,21 +108,39 @@ const reviews = ref<Review[]>([]);
 
 onMounted(async () => {
   try {
-    const response = await $fetch<{ review: string }>(
+    const response = await $fetch<{ review: Review[] | string | null }>(
       `/api/v1/spots/${route.params.id}`,
       {
         method: "GET",
         baseURL: config.public.apiBaseUrl,
       },
     );
-    reviews.value = JSON.parse(response.review) as Review[];
+    reviews.value = normalizeReviews(response.review);
   } catch (error: unknown) {
     console.error("Failed to load reviews", error);
   }
 });
 
+const normalizeReviews = (review: Review[] | string | null): Review[] => {
+  if (Array.isArray(review)) return review;
+  if (typeof review === "string" && review.trim()) {
+    const parsed: unknown = JSON.parse(review);
+    return Array.isArray(parsed) ? (parsed as Review[]) : [];
+  }
+  return [];
+};
+
 const formatDate = (date: string): string => {
   return format(new Date(date), "yyyy/MM/dd", { locale: ja });
+};
+
+const formatWentday = (wentday: string | number): string => {
+  const value = String(wentday);
+  const monthMatch = value.match(/-(\d{2})$/);
+  if (monthMatch) {
+    return `${Number(monthMatch[1])}月`;
+  }
+  return value.endsWith("月") ? value : `${value}月`;
 };
 
 const like = async (reviewId: number): Promise<void> => {

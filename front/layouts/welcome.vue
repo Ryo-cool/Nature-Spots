@@ -35,6 +35,9 @@
         </v-row>
       </v-container>
     </v-sheet>
+    <v-main>
+      <slot />
+    </v-main>
     <bef-login-footer />
   </v-app>
 </template>

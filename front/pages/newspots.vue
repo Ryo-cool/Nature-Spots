@@ -1,176 +1,223 @@
 <template>
   <v-container>
     <v-row justify="center">
-      <v-col cols="12" sm="6" class="my-6 text-center" align-self="center">
-        <h1 class="mb-4">スポット投稿</h1>
-        <div class="red--text">
-          {{ alert }}
-        </div>
+      <v-col cols="12" sm="6" class="my-6">
+        <h1 class="mb-4 text-center">{{ $t("spot.form.title") }}</h1>
+        <p v-if="alert" class="text-error text-center">{{ alert }}</p>
         <v-text-field
           v-model="name"
-          label="スポット名(必須)"
-          prepend-icon=""
-          type="text"
-          outlined
-          @change="onChange"
+          :label="$t('spot.form.name')"
+          variant="outlined"
+          @change="geocodeName"
         />
-
-        <!-- <div>緯度{{ lat }}</div>
-        <div>{{ locations }}</div>
-        <div>{{ address }}</div> -->
-
         <v-text-field
           v-model="introduction"
-          label="説明(必須)"
-          prepend-icon=""
-          type="text"
-          outlined
+          :label="$t('spot.form.introduction')"
+          variant="outlined"
         />
-        <v-img :src="preview" />
+        <v-img v-if="preview" :src="preview" max-width="300" class="mb-4" />
         <v-file-input
-          chips
-          small-chips
-          show-size
-          label="画像(任意)"
-          accept="image/png, image/jpeg, image/bmp"
+          :label="$t('spot.form.photo')"
+          accept="image/png, image/jpeg, image/gif"
           prepend-icon="mdi-camera"
-          @change="setImage"
+          variant="outlined"
+          @update:model-value="setImage"
         />
         <v-select
-          v-model="prefectures"
-          label="都道府県(必須)"
-          item-text="attributes.name"
+          v-model="prefectureId"
+          :label="$t('spot.form.prefecture')"
+          item-title="attributes.name"
           item-value="attributes.id"
-          :items="prefecture"
-          outlined
+          :items="prefectures"
+          variant="outlined"
         />
-
         <v-text-field
           v-model="address"
-          label="住所(必須)"
-          prepend-icon=""
-          type="text"
-          outlined
+          :label="$t('spot.form.address')"
+          variant="outlined"
         />
-
         <v-select
-          v-model="locations"
-          label="ジャンル(必須)"
-          item-text="attributes.name"
+          v-model="locationId"
+          :label="$t('spot.form.location')"
+          item-title="attributes.name"
           item-value="attributes.id"
-          :items="location"
-          outlined
+          :items="locations"
+          variant="outlined"
         />
-        <v-btn color="primary" @click="createSpot"> スポットを投稿する </v-btn>
+        <v-btn
+          color="primary"
+          block
+          :loading="submitting"
+          :disabled="!canSubmit"
+          @click="createSpot"
+        >
+          {{ $t("spot.form.submit") }}
+        </v-btn>
       </v-col>
-      <!-- <v-col cols="12" sm="6">
-        <v-card class="mx-auto" tile>
-          <v-list rounded>
-            <v-subheader>SPOTS</v-subheader>
-            <v-list-item-group color="primary">
-              <v-list-item v-for="spot in spots" :key="spots.id" @click="">
-                <v-list-item-content>
-                  <nuxt-link
-                    :to="$my.spotLinkTo(spot.id)"
-                    class="text-decoration-none"
-                  >
-                    <v-list-item-title v-text="spot.id" />
-                    <v-list-item-title v-text="spot.name" />
-                  </nuxt-link>
-                </v-list-item-content>
-              </v-list-item>
-            </v-list-item-group>
-          </v-list>
-        </v-card>
-      </v-col> -->
     </v-row>
   </v-container>
 </template>
 
-<script>
-export default {
-  layout({ $auth }) {
-    return $auth.loggedIn ? "loggedIn" : "welcome";
-  },
-  data() {
-    return {
-      name: "",
-      introduction: "",
-      prefectures: "",
-      address: "",
-      locations: "",
-      lat: "",
-      lng: "",
-      alert: "",
-      image: null,
-      preview: "",
-      geocoder: {},
-      spots: [],
-      prefecture: [],
-      location: [],
-    };
-  },
-  mounted() {
-    (this.$axios.get("/api/v1/spots").then((res) => {
-      if (res.data) {
-        this.spots = res.data.spots;
-        this.prefecture = res.data.prefecture;
-        this.location = res.data.location;
-      }
-    }),
-      this.$gmapApiPromiseLazy().then(() => {
-        this.geocoder = new google.maps.Geocoder();
-      }));
-  },
-  methods: {
-    // 入力されたスポット名を住所変換
-    onChange() {
-      this.geocoder.geocode(
-        {
-          address: this.name,
-        },
-        (results, status) => {
-          if (status === google.maps.GeocoderStatus.OK) {
-            this.alert = "";
-            this.lat = results[0].geometry.location.lat();
-            this.lng = results[0].geometry.location.lng();
-            const ad = results[0].formatted_address.replace("日本、", "");
-            this.address = ad;
-          } else {
-            this.alert = "正しいスポットを入力してください";
-          }
-        },
-      );
-    },
-    setImage(e) {
-      this.image = e;
-      this.preview = URL.createObjectURL(e);
-    },
-    // スポットをaxiosで登録
-    createSpot(_e) {
-      const formData = new FormData();
-      formData.append("photo", this.image);
-      formData.append("name", this.name);
-      formData.append("introduction", this.introduction);
-      formData.append("prefecture_id", this.prefectures);
-      formData.append("latitude", this.lat);
-      formData.append("longitude", this.lng);
-      formData.append("address", this.address);
-      formData.append("location_id", this.locations);
-      const config = {
-        headers: {
-          "content-type": "multipart/form-data",
-        },
-      };
-      this.$axios.post("/api/v1/spots", formData, config).then((res) => {
-        if (res.data) {
-          this.spots.push(res.data);
-          this.$router.push("/");
-        }
-      });
-    },
-  },
-};
-</script>
+<script setup lang="ts">
+import { computed, onMounted, ref } from "vue";
+import { useRouter } from "vue-router";
+import { useI18n } from "vue-i18n";
+import { useApi } from "~/composables/useApi";
+import { useToastStore } from "~/stores/toast";
+import type { ActiveHashJson } from "~/types/api/spot";
 
-<style></style>
+definePageMeta({
+  layout: "logged-in",
+  middleware: "auth",
+});
+
+interface GoogleGeocoderResult {
+  formatted_address: string;
+  geometry: {
+    location: {
+      lat: () => number;
+      lng: () => number;
+    };
+  };
+}
+
+interface GoogleMapsApi {
+  Geocoder: new () => {
+    geocode: (
+      request: { address: string },
+      callback: (
+        results: GoogleGeocoderResult[] | null,
+        status: string,
+      ) => void,
+    ) => void;
+  };
+}
+
+const $api = useApi();
+const router = useRouter();
+const toastStore = useToastStore();
+const { t } = useI18n();
+const config = useRuntimeConfig();
+
+const name = ref("");
+const introduction = ref("");
+const prefectureId = ref<number | null>(null);
+const locationId = ref<number | null>(null);
+const address = ref("");
+const lat = ref<number | null>(null);
+const lng = ref<number | null>(null);
+const alert = ref("");
+const image = ref<File | null>(null);
+const preview = ref("");
+const prefectures = ref<ActiveHashJson[]>([]);
+const locations = ref<ActiveHashJson[]>([]);
+const submitting = ref(false);
+const geocoder = ref<InstanceType<GoogleMapsApi["Geocoder"]> | null>(null);
+
+const canSubmit = computed(
+  () =>
+    name.value.trim().length >= 2 &&
+    !!prefectureId.value &&
+    !!locationId.value &&
+    !!address.value.trim() &&
+    !!image.value,
+);
+
+const loadGoogleMaps = async (): Promise<GoogleMapsApi | null> => {
+  const apiKey = config.public.googleMapsApiKey;
+  if (!apiKey || !import.meta.client) return null;
+
+  const existing = (window as Window & { google?: { maps?: GoogleMapsApi } })
+    .google?.maps;
+  if (existing) return existing;
+
+  await new Promise<void>((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}`;
+    script.async = true;
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error("Google Maps failed to load"));
+    document.head.appendChild(script);
+  });
+
+  return (
+    (window as Window & { google?: { maps?: GoogleMapsApi } }).google?.maps ||
+    null
+  );
+};
+
+const geocodeName = () => {
+  if (!geocoder.value || !name.value.trim()) return;
+
+  geocoder.value.geocode({ address: name.value }, (results, status) => {
+    if (status === "OK" && results?.[0]) {
+      alert.value = "";
+      lat.value = results[0].geometry.location.lat();
+      lng.value = results[0].geometry.location.lng();
+      address.value = results[0].formatted_address.replace("日本、", "");
+    } else {
+      alert.value = t("spot.form.geocode_error");
+    }
+  });
+};
+
+const setImage = (value: File | File[] | null) => {
+  const file = Array.isArray(value) ? value[0] : value;
+  image.value = file ?? null;
+  preview.value = file ? URL.createObjectURL(file) : "";
+};
+
+const createSpot = async () => {
+  if (!canSubmit.value || !image.value || submitting.value) return;
+
+  submitting.value = true;
+  const formData = new FormData();
+  formData.append("photo", image.value);
+  formData.append("name", name.value);
+  formData.append("introduction", introduction.value);
+  formData.append("prefecture_id", String(prefectureId.value));
+  formData.append("location_id", String(locationId.value));
+  formData.append("address", address.value);
+  if (lat.value !== null) formData.append("latitude", String(lat.value));
+  if (lng.value !== null) formData.append("longitude", String(lng.value));
+
+  try {
+    await $api.post("/api/v1/spots", formData);
+    toastStore.showToast({
+      message: t("spot.form.success"),
+      color: "success",
+    });
+    await router.push("/");
+  } catch (error) {
+    console.error(error);
+    toastStore.showToast({
+      message: t("spot.form.error"),
+      color: "error",
+    });
+  } finally {
+    submitting.value = false;
+  }
+};
+
+onMounted(async () => {
+  try {
+    const [prefectureRes, locationRes] = await Promise.all([
+      $api.get<ActiveHashJson[]>("/api/v1/prefectures"),
+      $api.get<ActiveHashJson[]>("/api/v1/locations"),
+    ]);
+    prefectures.value = prefectureRes.data || [];
+    locations.value = locationRes.data || [];
+  } catch (error) {
+    console.error(error);
+  }
+
+  try {
+    const maps = await loadGoogleMaps();
+    if (maps) {
+      geocoder.value = new maps.Geocoder();
+    }
+  } catch (error) {
+    console.error(error);
+  }
+});
+</script>
