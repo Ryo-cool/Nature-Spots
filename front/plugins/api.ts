@@ -16,38 +16,52 @@ type ApiClient = {
     body?: RequestBody,
     options?: ApiRequestOptions,
   ): Promise<ApiResponse<T>>;
+  put<T = any>(
+    url: string,
+    body?: RequestBody,
+    options?: ApiRequestOptions,
+  ): Promise<ApiResponse<T>>;
+  patch<T = any>(
+    url: string,
+    body?: RequestBody,
+    options?: ApiRequestOptions,
+  ): Promise<ApiResponse<T>>;
   delete<T = any>(
     url: string,
     options?: ApiRequestOptions,
   ): Promise<ApiResponse<T>>;
 };
 
+const isFormData = (body: RequestBody | undefined): body is FormData =>
+  typeof FormData !== "undefined" && body instanceof FormData;
+
 export default defineNuxtPlugin(() => {
   const config = useRuntimeConfig();
   const isDev = process.env.NODE_ENV !== "production";
   const authStore = useAuthStore();
 
-  // Nuxt 3ではaxiosではなく組み込みのfetchを使用
   const apiFetch = $fetch.create({
     baseURL: config.public.apiBaseUrl,
-    headers: {
-      "Content-Type": "application/json",
-    },
     onRequest({ options }: FetchContext<unknown>) {
-      // リクエストにトークンを添付
+      const headers = new Headers(options.headers as HeadersInit | undefined);
+
       if (authStore.token) {
-        const headers = new Headers(options.headers as HeadersInit | undefined);
         headers.set("Authorization", `Bearer ${authStore.token}`);
-        options.headers = headers;
       }
 
-      // リクエストログ
+      if (isFormData(options.body as RequestBody | undefined)) {
+        headers.delete("Content-Type");
+      } else if (!headers.has("Content-Type")) {
+        headers.set("Content-Type", "application/json");
+      }
+
+      options.headers = headers;
+
       if (isDev) {
         console.log("API Request:", options);
       }
     },
     onResponse({ response }: { response: FetchResponse<unknown> }) {
-      // レスポンスログ
       if (isDev) {
         console.log("API Response:", response);
       }
@@ -57,7 +71,6 @@ export default defineNuxtPlugin(() => {
     }: {
       response: FetchResponse<unknown> | undefined;
     }) {
-      // エラーログ
       console.error("API Error:", response?.status, response?._data);
     },
   });
@@ -65,7 +78,7 @@ export default defineNuxtPlugin(() => {
   const request = async <T = any>(
     url: string,
     options: ApiRequestOptions & {
-      method: "GET" | "POST" | "DELETE";
+      method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
       body?: RequestBody;
     },
   ): Promise<ApiResponse<T>> => {
@@ -77,6 +90,10 @@ export default defineNuxtPlugin(() => {
     get: (url, options) => request(url, { ...options, method: "GET" }),
     post: (url, body, options) =>
       request(url, { ...options, method: "POST", body }),
+    put: (url, body, options) =>
+      request(url, { ...options, method: "PUT", body }),
+    patch: (url, body, options) =>
+      request(url, { ...options, method: "PATCH", body }),
     delete: (url, options) => request(url, { ...options, method: "DELETE" }),
   };
 

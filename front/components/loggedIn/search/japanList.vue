@@ -1,5 +1,5 @@
 <template>
-  <v-col cols="12" md="7" class="hidden-ipad-and-up">
+  <v-col cols="12" md="7" class="hidden-md-and-up">
     <h1>都道府県から探す</h1>
     <v-card class="mt-4">
       <v-list>

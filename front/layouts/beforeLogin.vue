@@ -10,6 +10,6 @@
 
 <script setup lang="ts">
 definePageMeta({
-  middleware: "loggedInRedirects",
+  middleware: "logged-in-redirects",
 });
 </script>

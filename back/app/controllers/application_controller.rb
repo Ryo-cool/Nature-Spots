@@ -9,6 +9,7 @@ class ApplicationController < ActionController::API
   # より具体的なエラーを後に（優先度高）
   rescue_from Authorization::NotAuthorizedError, with: :user_not_authorized
   rescue_from ActiveRecord::RecordNotFound, with: :record_not_found
+  rescue_from ActiveHash::RecordNotFound, with: :record_not_found
   rescue_from ActionController::ParameterMissing, with: :parameter_missing
   rescue_from ActiveRecord::RecordInvalid, with: :record_invalid
   rescue_from JWT::DecodeError, with: :unauthorized_request

@@ -20,7 +20,7 @@
 
 <script setup lang="ts">
 definePageMeta({
-  layout: "loggedIn",
+  layout: "logged-in",
   middleware: "auth",
 });
 </script>

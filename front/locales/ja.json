@@ -33,6 +33,65 @@
       "winter": "冬",
       "empty": "この季節のおすすめスポットはまだありません",
       "error": "季節別スポットの取得に失敗しました"
+    },
+    "list": {
+      "title": "{name}のスポット一覧",
+      "empty": "スポットはまだありません",
+      "error": "スポット一覧の取得に失敗しました"
+    },
+    "form": {
+      "title": "スポット投稿",
+      "name": "スポット名(必須)",
+      "introduction": "説明",
+      "photo": "画像(必須)",
+      "prefecture": "都道府県(必須)",
+      "address": "住所(必須)",
+      "location": "ジャンル(必須)",
+      "submit": "スポットを投稿する",
+      "geocode_error": "正しいスポットを入力してください",
+      "success": "スポットを投稿しました",
+      "error": "スポットの投稿に失敗しました"
     }
+  },
+  "review": {
+    "form": {
+      "title": "口コミを投稿する",
+      "rating": "総合評価",
+      "review": "口コミ",
+      "review_title": "タイトル",
+      "review_title_placeholder": "感想や思い出に残ったことをまとめましょう",
+      "text": "内容",
+      "photo": "写真",
+      "wentday": "行った時期",
+      "submit": "投稿する",
+      "success": "口コミを投稿しました",
+      "error": "口コミの投稿に失敗しました"
+    }
+  },
+  "favorite": {
+    "title": "お気に入りのスポット",
+    "empty": "お気に入りのスポットはまだありません",
+    "error": "お気に入りの取得に失敗しました"
+  },
+  "account": {
+    "greeting": "{name}さん",
+    "edit_profile": "プロフィール編集",
+    "my_reviews": "投稿したレビュー({count})",
+    "liked_reviews": "いいねしたレビュー({count})",
+    "favorite_spots": "お気に入りスポット({count})",
+    "followings": "フォロー ({count})",
+    "followers": "フォロワー ({count})",
+    "posted_by": "{name}さんの投稿",
+    "error": "アカウント情報の取得に失敗しました",
+    "name": "ユーザー名",
+    "introduction": "自己紹介文",
+    "photo": "画像(任意)",
+    "save": "登録する",
+    "save_success": "プロフィールを更新しました",
+    "save_error": "プロフィールの更新に失敗しました",
+    "password_placeholder": "パスワード変更は現在準備中です"
+  },
+  "common": {
+    "loading": "読み込み中"
   }
 }

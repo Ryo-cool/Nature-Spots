@@ -19,10 +19,9 @@
   </v-container>
 </template>
 
-<script>
-export default {
-  layout({ $auth }) {
-    return $auth.loggedIn ? "loggedIn" : "welcome";
-  },
-};
+<script setup lang="ts">
+definePageMeta({
+  layout: "logged-in",
+  middleware: "auth",
+});
 </script>

@@ -27,9 +27,15 @@ export default defineNuxtConfig({
 
   i18n: {
     strategy: "no_prefix",
-    locales: ["ja", "en"],
+    locales: [
+      { code: "ja", language: "ja-JP", file: "ja.json" },
+      { code: "en", language: "en-US", file: "en.json" },
+    ],
     defaultLocale: "ja",
+    langDir: "locales",
+    restructureDir: ".",
     vueI18n: "./i18n.config.ts",
+    detectBrowserLanguage: false,
   },
 
   build: {

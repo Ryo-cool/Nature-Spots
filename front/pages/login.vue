@@ -46,7 +46,7 @@ import { useToastStore } from "~/stores/toast";
 import type { User } from "~/types";
 
 definePageMeta({
-  layout: "beforeLogin",
+  layout: "before-login",
 });
 
 const { login: authLogin } = useAuth();
